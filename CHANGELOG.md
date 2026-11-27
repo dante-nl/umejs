@@ -1,3 +1,15 @@
+# v1.4.2 [2026-11-04]
+
+1.4.2 is a small patch with no changes in the API, but it does bring a performance increase!
+
+- change: Clear AST cache after initial build; frees ~75 MB for a 100-page site
+- change: Guard all string replacements with `includes()` so pages without
+  placeholders pay no per-request string cost
+- change: Guard escaped-character regex passes with `includes()` (skip when
+  no `{{` or `\{` present)
+- add: Added `middleware.internals` for test/benchmark introspection
+  (semi-private; shape may change between minor versions)
+
 # v1.4.1 [2026-11-04]
 
 - Fixed a bug where `parallel: true` would fail to build certain files when importing umejs as an ESM file.
